@@ -22,6 +22,11 @@ app.add_middleware(
 )
 
 
+from app.api import auth
+
+app.include_router(auth.router)
+
+
 @app.get("/api/health")
 async def health():
     return {"status": "ok"}
